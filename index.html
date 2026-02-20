@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flat Stream Menu (центр)</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+    /* Скидання */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: transparent;
+        font-family: 'Inter', sans-serif;
+        /* Центрування вмісту */
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 16px;
+    }
+
+    /* Рядок з картками */
+    .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;          /* дозволяє перенесення на дуже вузьких екранах */
+        justify-content: center;
+    }
+
+    /* Картка — плаский дизайн, без тіней */
+    .card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px 10px 14px;
+        background: rgba(18, 22, 28, 0.95);
+        border-radius: 30px;
+        border: 1px solid #3a3f4a;
+    }
+
+    /* Іконка ліворуч */
+    .card-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        background: #2a2f38;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e0b87b;
+        font-size: 22px;
+        border: 1px solid #4a4f5a;
+    }
+
+    /* Текстовий контейнер */
+    .card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    /* Верхній рядок */
+    .card-header {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .card-title {
+        font-weight: 800;
+        font-size: 18px;
+        color: #f5c67d;
+        letter-spacing: 0.5px;
+    }
+
+    .card-sub {
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #b0b8c5;
+        background: #2f353f;
+        padding: 2px 10px;
+        border-radius: 30px;
+        border: 1px solid #4f5560;
+        line-height: 1.3;
+    }
+
+    /* Рядок нагород */
+    .rewards {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* Бейджі */
+    .badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px 5px 8px;
+        border-radius: 30px;
+        background: #262c35;
+        border: 1px solid #4e5560;
+        font-weight: 700;
+        font-size: 14px;
+        color: #eef2f6;
+    }
+
+    .badge i {
+        font-size: 14px;
+        width: 16px;
+        color: #c0c8d5;
+    }
+
+    /* Асист – синій */
+    .badge.assist {
+        color: #7ab7ff;
+    }
+
+    .badge.assist i {
+        color: #7ab7ff;
+    }
+
+    /* Дамаг – оранжевий */
+    .badge.damage {
+        color: #ff9f6e;
+    }
+
+    .badge.damage i {
+        color: #ff9f6e;
+    }
+
+    /* Адаптація */
+    @media (max-width: 600px) {
+        .row {
+            gap: 8px;
+        }
+        .card {
+            padding: 8px 14px;
+        }
+        .card-title {
+            font-size: 16px;
+        }
+        .card-sub {
+            font-size: 10px;
+        }
+        .badge {
+            font-size: 13px;
+            padding: 4px 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="row">
+    <!-- КАРТКА 1: 1 грн -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fa-solid fa-coins"></i>
+        </div>
+        <div class="card-text">
+            <div class="card-header">
+                <span class="card-title">1 грн</span>
+                <span class="card-sub">донат</span>
+            </div>
+            <div class="rewards">
+                <span class="badge assist"><i class="fa-solid fa-binoculars"></i> +30</span>
+                <span class="badge damage"><i class="fa-solid fa-crosshairs"></i> +30</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАРТКА 2: 1 лайк -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fa-brands fa-youtube"></i>
+        </div>
+        <div class="card-text">
+            <div class="card-header">
+                <span class="card-title">1 лайк</span>
+                <span class="card-sub">YouTube</span>
+            </div>
+            <div class="rewards">
+                <span class="badge assist"><i class="fa-solid fa-binoculars"></i> +100</span>
+                <span class="badge damage"><i class="fa-solid fa-crosshairs"></i> +100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАРТКА 3: 4 тапи -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fa-brands fa-tiktok"></i>
+        </div>
+        <div class="card-text">
+            <div class="card-header">
+                <span class="card-title">4 тапи</span>
+                <span class="card-sub">TikTok</span>
+            </div>
+            <div class="rewards">
+                <span class="badge assist"><i class="fa-solid fa-binoculars"></i> +1</span>
+                <span class="badge damage"><i class="fa-solid fa-crosshairs"></i> +1</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- маленький декоративний текст (опціонально) -->
+<div style="position: fixed; bottom: 4px; right: 8px; color: #5f6a7a; font-size: 9px; opacity:0.4;">центр</div>
+
+</body>
+</html>
